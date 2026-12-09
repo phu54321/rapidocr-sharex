@@ -1,10 +1,11 @@
 # RapidOCR ShareX Server
 
 ShareX로 캡처한 이미지를 로컬에서 바로 OCR 하는 트레이 상주 서버입니다.
-[RapidOCR](https://github.com/RapidAI/RapidOCR)(PP-OCRv5 한국어 모델)과 OpenVINO를 사용하며, 인식 결과는 클립보드로 자동 복사됩니다.
+[RapidOCR](https://github.com/RapidAI/RapidOCR)와 OpenVINO를 사용하며, 인식 결과는 클립보드로 자동 복사됩니다.
 
 - 외부 서버 없이 로컬(`127.0.0.1`)에서만 동작
 - 모델을 미리 로드하고 예열해 두므로 요청이 오면 바로 처리 (일반 캡처 기준 약 0.1~0.2초)
+- 트레이 메뉴에서 OCR 언어 선택 (한국어, 영어, 일본어, 중국어 등 59개)
 - 트레이 아이콘으로 상태 표시, 마지막 결과 다시 복사 가능
 
 ## 설치
@@ -20,10 +21,12 @@ pip install -r requirements.txt
 ### 실행
 
 ```bat
-.venv\Scripts\pythonw.exe RapidOCRShareXServer.pyw
+.venv\Scripts\pythonw.exe -m rapidocr_sharex_server
 ```
 
-처음 실행할 때 모델 파일을 내려받습니다. 이미 실행 중이면 새로 띄운 프로세스는 바로 종료됩니다.
+`RapidOCRShareXServer.pyw`를 더블클릭해도 됩니다.
+
+언어별 모델은 처음 사용할 때 내려받습니다. 이미 실행 중이면 새로 띄운 프로세스는 바로 종료됩니다.
 
 ### 빌드 (선택)
 
@@ -71,7 +74,15 @@ curl --data-binary @capture.png http://127.0.0.1:18765/ocr
 
 아이콘을 클릭하면 마지막 결과를 다시 복사합니다.
 
+### OCR 언어
+
+트레이 메뉴의 **Language**에서 인식할 언어를 고릅니다. 기본값은 한국어입니다.
+
+- 고르면 백그라운드에서 모델을 새로 불러오며, 그동안 들어온 요청은 이전 언어로 처리합니다.
+- 선택한 언어는 `RapidOCRShareXServer.json`에 저장되어 다시 실행해도 유지됩니다.
+- 언어 목록은 RapidOCR이 제공하는 모델에서 읽어옵니다. PP-OCRv6이 지원하는 언어는 v6을, 나머지는 PP-OCRv5를 사용합니다.
+
 ## 참고
 
 - **성능**: AMD CPU(Ryzen 9 9955HX3D)에서도 OpenVINO가 onnxruntime보다 약 2.5배 빨라 OpenVINO를 기본으로 사용합니다.
-- **로그**: 실행 폴더의 `ocr_server.log`에 요청별 처리 시간과 오류가 기록됩니다.
+- **파일 위치**: 설정(`RapidOCRShareXServer.json`)과 로그(`ocr_server.log`)는 exe가 있는 폴더(소스 실행 시 저장소 루트)에 생깁니다. 로그에는 요청별 처리 시간과 오류가 기록됩니다.

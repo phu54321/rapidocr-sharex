@@ -226,3 +226,6 @@ __marimo__/
 
 # venv
 .venv
+# App
+RapidOCRShareXServer.json
+RapidOCRShareXServer.json.tmp

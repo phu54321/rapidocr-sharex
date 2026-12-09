@@ -1,5 +1,6 @@
 rapidocr==3.10.1
 openvino==2026.5.0
+python-bidi==0.6.12  # 아랍어 등 RTL 언어
 pillow==13.0.0
 pystray==0.19.5
 pyperclip==1.11.0
