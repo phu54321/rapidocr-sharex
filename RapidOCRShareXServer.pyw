@@ -136,7 +136,7 @@ def start_server():
                 "Rec.ocr_version": OCRVersion.PPOCRV5,
                 "Rec.model_type": ModelType.MOBILE,
 
-                "EngineConfig.onnxruntime.intra_op_num_threads": -1,
+                "EngineConfig.onnxruntime.intra_op_num_threads": 16,
             }
         )
         # Warm-up inference
@@ -198,5 +198,31 @@ tray = pystray.Icon(
     )
 )
 
+# ── Singleton ──────────────────────────────
+
+MUTEX_NAME = "Local\\RapidOCRShareXServer_Singleton"
+ERROR_ALREADY_EXISTS = 183
+_mutex = None
+
+
+def acquire_singleton():
+    """이미 실행 중이면 False 반환. 핸들은 프로세스 종료 시 자동 해제."""
+    global _mutex
+    import ctypes
+    from ctypes import wintypes
+
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel32.CreateMutexW.argtypes = (
+        wintypes.LPVOID, wintypes.BOOL, wintypes.LPCWSTR
+    )
+    kernel32.CreateMutexW.restype = wintypes.HANDLE
+
+    _mutex = kernel32.CreateMutexW(None, False, MUTEX_NAME)
+    return ctypes.get_last_error() != ERROR_ALREADY_EXISTS
+
+
 if __name__ == "__main__":
+    if not acquire_singleton():
+        logging.info("Already running, exiting")
+        raise SystemExit(0)
     tray.run(setup=setup)
