@@ -127,7 +127,7 @@ def start_server():
     try:
         # Lazy import: 트레이부터 표시
         from rapidocr import (
-            RapidOCR, LangRec, OCRVersion, ModelType
+            RapidOCR, LangRec, OCRVersion, ModelType, EngineType
         )
 
         engine = RapidOCR(
@@ -135,8 +135,9 @@ def start_server():
                 "Rec.lang_type": LangRec.KOREAN,
                 "Rec.ocr_version": OCRVersion.PPOCRV5,
                 "Rec.model_type": ModelType.MOBILE,
-
-                "EngineConfig.onnxruntime.intra_op_num_threads": 16,
+                # OpenVINO: onnxruntime 대비 ~2.5x 빠름 (CPU)
+                "Det.engine_type": EngineType.OPENVINO,
+                "Rec.engine_type": EngineType.OPENVINO,
             }
         )
         # Warm-up inference
