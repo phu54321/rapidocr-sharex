@@ -1,7 +1,11 @@
 # RapidOCR ShareX Server
 
+**한국어** | [English](README.en.md)
+
 ShareX로 캡처한 이미지를 로컬에서 바로 OCR 하는 트레이 상주 서버입니다.
 [RapidOCR](https://github.com/RapidAI/RapidOCR)와 OpenVINO를 사용하며, 인식 결과는 클립보드로 자동 복사됩니다.
+
+> 이 프로젝트는 전부 바이브 코딩으로 만들었습니다. 코드는 [Claude Code](https://claude.com/claude-code)(Claude Opus 5.5)로 작성했습니다.
 
 - 외부 서버 없이 로컬(`127.0.0.1`)에서만 동작
 - 모델을 미리 로드하고 예열해 두므로 요청이 오면 바로 처리 (일반 캡처 기준 약 0.1~0.2초)
@@ -54,7 +58,7 @@ build.bat
 ## API
 
 | 항목 | 값 |
-|---|---|
+| --- | --- |
 | 엔드포인트 | `POST http://127.0.0.1:18765/ocr` |
 | 요청 본문 | 이미지 바이너리 (PNG, JPG 등, 최대 32MB) |
 | 응답 | `text/plain; charset=utf-8`, 인식된 줄을 `\n`으로 연결 |
@@ -66,7 +70,7 @@ curl --data-binary @capture.png http://127.0.0.1:18765/ocr
 ## 트레이 아이콘
 
 | 오른쪽 아래 점 | 상태 |
-|---|---|
+| --- | --- |
 | 회색 | 모델 로딩 중 |
 | 초록 | 대기 중 |
 | 주황 | 처리 중 |
